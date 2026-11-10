@@ -33,8 +33,9 @@ public class Sorts {
      * Use: less(a[i], a[i - 1], field)
      */
     public static boolean isSorted(Task[] a, String field) {
-        // TODO
-        return false;
+        for (int i = 0; i < a.length-1; ++i)
+            if (less(a[i+1], a[i], field)) return false;
+        return true;
     }
 
     /**
@@ -46,6 +47,8 @@ public class Sorts {
      *   - Challenge: stop early if a whole pass makes no swaps.
      */
     public static void bubbleSort(Task[] a, String field) {
-        // TODO
+        while (!isSorted(a, field)) {
+//            for (int i = 0; i < a.length-1; )
+        }
     }
 }

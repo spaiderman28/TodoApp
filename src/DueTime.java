@@ -51,7 +51,17 @@ public class DueTime implements Comparable<DueTime> {
      */
     @Override
     public int compareTo(DueTime other) {
-        throw new UnsupportedOperationException("TODO: implement DueTime.compareTo");
+        if (month == other.getMonth()) {
+            if (day == other.getDay()) {
+                if (hour == other.getHour()) {
+                    if (minute == other.getMinute()) return 0;
+                    return minute > other.getMinute() ? 1 : -1;
+                }
+                return hour > other.getHour() ? 1 : -1;
+            }
+            return day > other.getDay() ? 1 : -1;
+        }
+        return month > other.getMonth() ? 1 : -1;
     }
 
     /** Prints like 11/12 6:30 PM. */

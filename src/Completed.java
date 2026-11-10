@@ -13,8 +13,11 @@ public class Completed implements Comparable<Completed> {
      */
     @Override
     public int compareTo(Completed other) {
-        throw new UnsupportedOperationException("TODO: implement Completed.compareTo");
+        if (isDone() && !other.isDone()) return 1;
+        else if (!isDone() && other.isDone()) return -1;
+        return 0;
     }
+
 
     @Override
     public String toString() { return done ? "done" : "not done"; }

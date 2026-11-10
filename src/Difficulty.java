@@ -33,7 +33,8 @@ public class Difficulty implements Comparable<Difficulty> {
      */
     @Override
     public int compareTo(Difficulty other) {
-        throw new UnsupportedOperationException("TODO: implement Difficulty.compareTo");
+        if (rank() == other.rank()) return 0;
+        return rank() > other.rank() ? 1 : -1;
     }
 
     @Override
