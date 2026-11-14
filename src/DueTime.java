@@ -51,17 +51,16 @@ public class DueTime implements Comparable<DueTime> {
      */
     @Override
     public int compareTo(DueTime other) {
-        if (month == other.getMonth()) {
-            if (day == other.getDay()) {
-                if (hour == other.getHour()) {
-                    if (minute == other.getMinute()) return 0;
-                    return minute > other.getMinute() ? 1 : -1;
-                }
-                return hour > other.getHour() ? 1 : -1;
-            }
-            return day > other.getDay() ? 1 : -1;
-        }
-        return month > other.getMonth() ? 1 : -1;
+        if (other == null) throw new NullPointerException();
+        if (month > other.getMonth()) return 1;
+        if (month < other.getMonth()) return -1;
+        if (day > other.getDay()) return 1;
+        if (day < other.getDay()) return -1;
+        if (hour > other.getHour()) return 1;
+        if (hour < other.getHour()) return -1;
+        if (minute > other.getMinute()) return 1;
+        if (minute < other.getMinute()) return -1;
+        return 0;
     }
 
     /** Prints like 11/12 6:30 PM. */

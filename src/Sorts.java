@@ -47,8 +47,15 @@ public class Sorts {
      *   - Challenge: stop early if a whole pass makes no swaps.
      */
     public static void bubbleSort(Task[] a, String field) {
-        while (!isSorted(a, field)) {
-//            for (int i = 0; i < a.length-1; )
+        for (int i = a.length - 1; i > 0; --i) {
+            boolean swapped = false;
+            for (int j = 0; j < i; ++j) {
+                if (less(a[j + 1], a[j], field)) {
+                    exchange(a, j, j + 1);
+                    swapped = true;
+                }
+            }
+            if (!swapped) break;
         }
     }
 }

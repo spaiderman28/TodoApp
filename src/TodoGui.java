@@ -216,7 +216,13 @@ public class TodoGui extends JFrame {
     private void sortBy(String field) {
         // TODO
         Task[] arr = tasks.toArray(new Task[0]);
-        showError("sortBy is not finished yet");
+        Sorts.bubbleSort(arr, field);
+        tasks.clear();
+        for (Task t : arr) {
+            tasks.add(t);
+        }
+        refreshTable();
+        showStatus("Sorted by " + field + ": " + (Sorts.isSorted(arr, field) ? "verified" : "not verified"));
     }
 
     private void refreshTable() {
@@ -238,7 +244,7 @@ public class TodoGui extends JFrame {
     }
 
     public static void main(String[] args) {
-        String startFile = args.length > 0 ? args[0] : "tasks.txt";
+        String startFile = "C:\\Users\\shara\\Documents\\GitHub\\TodoApp\\src\\task.txt";//args.length > 0 ? args[0] : "tasks.txt";
         SwingUtilities.invokeLater(() -> new TodoGui(startFile).setVisible(true));
     }
 }
