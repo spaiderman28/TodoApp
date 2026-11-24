@@ -1,3 +1,5 @@
+import java.util.Comparator;
+
 /** Sorting utilities. Students finish isSorted and bubbleSort. */
 public class Sorts {
 
@@ -6,17 +8,8 @@ public class Sorts {
      * field is "difficulty", "completed", or "dueTime".
      * It uses the compareTo methods you finished in Difficulty, Completed, and DueTime.
      */
-    public static boolean less(Task v, Task w, String field) {
-        switch (field) {
-            case "difficulty":
-                return v.getDifficulty().compareTo(w.getDifficulty()) < 0;
-            case "completed":
-                return v.getCompleted().compareTo(w.getCompleted()) < 0;
-            case "dueTime":
-                return v.getDueTime().compareTo(w.getDueTime()) < 0;
-            default:
-                throw new IllegalArgumentException("Unknown field: " + field);
-        }
+    public static boolean less(Task v, Task w, Comparator<Task> c) {
+        return c.compare(v, w) < 0;
     }
 
     /** Provided: swap a[i] and a[j]. */
