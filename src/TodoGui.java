@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Comparator;
 
 /**
  * Swing GUI starter for the to-do list tracker.
@@ -100,15 +101,15 @@ public class TodoGui extends JFrame {
         buttons.add(new JLabel("   Sort by:"));
 
         JButton byDifficulty = new JButton("Difficulty");
-        byDifficulty.addActionListener(e -> sortBy("difficulty"));
+        byDifficulty.addActionListener(e -> sortBy(new TaskComparators.ByDifficulty()));
         buttons.add(byDifficulty);
 
         JButton byCompleted = new JButton("Completed");
-        byCompleted.addActionListener(e -> sortBy("completed"));
+        byCompleted.addActionListener(e -> sortBy(new TaskComparators.ByCompleted()));
         buttons.add(byCompleted);
 
         JButton byDueTime = new JButton("Due Time");
-        byDueTime.addActionListener(e -> sortBy("dueTime"));
+        byDueTime.addActionListener(e -> sortBy(new TaskComparators.ByDueTime()));
         buttons.add(byDueTime);
 
         bottom.add(buttons, BorderLayout.CENTER);
@@ -213,7 +214,7 @@ public class TodoGui extends JFrame {
      *   - Set the status label to say whether Sorts.isSorted(arr, field) is true,
      *     for example: "Sorted by difficulty: verified".
      */
-    private void sortBy(String field) {
+    private void sortBy(Comparator<Task> field) {
         // TODO
         Task[] arr = tasks.toArray(new Task[0]);
         Sorts.bubbleSort(arr, field);
@@ -244,7 +245,7 @@ public class TodoGui extends JFrame {
     }
 
     public static void main(String[] args) {
-        String startFile = "C:\\Users\\shara\\Documents\\GitHub\\TodoApp\\src\\task.txt";//args.length > 0 ? args[0] : "tasks.txt";
+        String startFile = args.length > 0 ? args[0] : "tasks.txt";
         SwingUtilities.invokeLater(() -> new TodoGui(startFile).setVisible(true));
     }
 }

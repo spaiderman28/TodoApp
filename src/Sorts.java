@@ -25,9 +25,9 @@ public class Sorts {
      * return false. Otherwise return true.
      * Use: less(a[i], a[i - 1], field)
      */
-    public static boolean isSorted(Task[] a, String field) {
+    public static boolean isSorted(Task[] a, Comparator<Task> c) {
         for (int i = 0; i < a.length-1; ++i)
-            if (less(a[i+1], a[i], field)) return false;
+            if (less(a[i+1], a[i], c)) return false;
         return true;
     }
 
@@ -39,11 +39,11 @@ public class Sorts {
      *     so each pass can stop one spot earlier.
      *   - Challenge: stop early if a whole pass makes no swaps.
      */
-    public static void bubbleSort(Task[] a, String field) {
+    public static void bubbleSort(Task[] a, Comparator<Task> c) {
         for (int i = a.length - 1; i > 0; --i) {
             boolean swapped = false;
             for (int j = 0; j < i; ++j) {
-                if (less(a[j + 1], a[j], field)) {
+                if (less(a[j + 1], a[j], c)) {
                     exchange(a, j, j + 1);
                     swapped = true;
                 }
